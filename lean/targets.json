@@ -24,6 +24,30 @@
           "value": "若存在这样的平方数，从全部正因子中去掉平方根得到的集合之和为平方数的两倍，且对互补因子封闭。因此它也给出强伪完全的表示，并肯定回答第 42 题。"
         }
       },
+      "review": {
+        "boundary_cases": "m = 1 fails both formulations. Each m > 1 is a proper divisor of its square.",
+        "correspondence": {
+          "conclusion": "The sum of all proper divisors of m² after erasing m is m², equivalently σ(m²) = 2m² + m.",
+          "correspondence": "Nat.properDivisors, explicit membership, Finset.erase and Finset.sum express the exact divisor set and single omission. The checked Lean equivalence connects this directly to σ.",
+          "definitions": "Section 1 specifies positive divisors and σ. Section 4 defines near perfection through deletion of one proper divisor.",
+          "hypotheses": "m is a positive integer. The erased root m must belong to the positive proper divisors of m².",
+          "reviewer": "site-review-WLvywJCS_TdHas-YHoHzmgwhDMZzDtvjpGpYm9QZ45A",
+          "scope": "The proposition covers all positive m in Q40. Q39 asks about extreme strong pseudoperfection, Q41 about infinitely many strongly pseudoperfect squares, and Q42 about the intersection of near perfection and strong pseudoperfection.",
+          "source_statement": "McCormack and Zelinsky, arXiv:2312.11661v4, §4, p. 18, Question 40 and the preceding near-perfect definition. https://arxiv.org/html/2312.11661v4#Thmtheorem40"
+        },
+        "dependencies": "The frozen target and the sigma equivalence compiled under Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+        "domains": "Positive natural roots, their positive squares and their finite sets of positive proper divisors.",
+        "evidence": {
+          "audit_sha256": "187dbafb9d492a162e0f59c7f06a324320fac934b3af1203bd385e07d7384e45",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b232e152194fa14edcedfb8847ea9c5b0e072d33f66224ce69656cae80f91d01"
+        },
+        "nonvacuity": "The positivity and proper-divisor conditions hold for each m > 1. The condition on the divisor sum is the substantive question.",
+        "preparer": "site-publication-b3eaa210d83113d724eff68230a1622dee6ed520",
+        "reviewer": "site-review-WLvywJCS_TdHas-YHoHzmgwhDMZzDtvjpGpYm9QZ45A",
+        "source_sha256": "1495cf3ca5a145bdd13971c96e3619b959939e36774a3a56f2abd40d84ec20a2",
+        "target_digest": "f9e2e50ed505aef7b3f71c4f90d6c47117c23c1db9a812416d7b6e9189dc1724"
+      },
       "source": {
         "authors": [
           "Tim McCormack",
@@ -35,7 +59,7 @@
         "revision": "b3eaa210d83113d724eff68230a1622dee6ed520",
         "sha256": "1495cf3ca5a145bdd13971c96e3619b959939e36774a3a56f2abd40d84ec20a2"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f9e2e50ed505aef7b3f71c4f90d6c47117c23c1db9a812416d7b6e9189dc1724"
     }
   }
