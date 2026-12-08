@@ -9,5 +9,34 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-082445-55FD-McCormackZelinskyQuestion40NearPerfectSquareRoot",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Is there a positive integer $m$ such that $n=m^2$ is near-perfect with omitted divisor exactly $m$? A positive integer $n$ is near-perfect with omitted divisor $k$ if $k$ is a positive proper divisor of $n$ and the sum of all the positive proper divisors of $n$ except $k$ equals $n$. Equivalently, does there exist a positive integer $m$ satisfying $\\sigma(m^2)=2m^2+m$, where $\\sigma(n)=\\sum_{d\\mid n,\\ d>0}d$ is the sum of all positive divisors of $n$?",
+          "title": "McCormack–Zelinsky Question 40 on Near-Perfect Squares with the Square Root Omitted",
+          "value": "A witness would give a near-perfect square whose full divisor set with its square root deleted has sum twice the square and is closed under complementary divisors. Thus it would also give a strongly pseudoperfect representation and an affirmative answer to Question 42."
+        },
+        "zh": {
+          "statement": "是否存在正整数 $m$，使得 $n=m^2$ 是近完全数，且遗漏的因子恰好为 $m$？若 $k$ 是正整数 $n$ 的正真因子，并且 $n$ 的所有正真因子除去 $k$ 后的和等于 $n$，则称 $n$ 为遗漏因子 $k$ 的近完全数。等价地，是否存在正整数 $m$ 满足 $\\sigma(m^2)=2m^2+m$？其中 $\\sigma(n)=\\sum_{d\\mid n,\\ d>0}d$ 表示 $n$ 的所有正因子之和。",
+          "title": "McCormack–Zelinsky 第 40 题：遗漏平方根的近完全平方数",
+          "value": "若存在这样的平方数，从全部正因子中去掉平方根得到的集合之和为平方数的两倍，且对互补因子封闭。因此它也给出强伪完全的表示，并肯定回答第 42 题。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Tim McCormack",
+          "Joshua Zelinsky"
+        ],
+        "locator": "arXiv:2312.11661v4, §1 (positive divisors and σ), §4, p. 18, Question 40 and the near-perfect definition. Same question in v1, Question 41.",
+        "path": "README.md",
+        "prior_credit": "Pollack and Shevelev (2012), Proposition 4, constructed near-perfect numbers 2^(p−1)(2^p−1)^2 with omitted divisor 2^p−1 for Mersenne primes 2^p−1. The omitted divisor differs from the square root. Tang, Ma and Feng (2016), Theorem 1.1, classified odd near-perfect numbers with exactly four distinct prime factors. Their unique number 173369889 has σ(n)−2n=2751903 and sqrt(n)=13167. Because σ(m²) is odd for a positive square, a solution must have odd m. The classification excludes solutions with exactly four distinct prime factors; their introduction cites Ren–Chen for two distinct primes and Tang–Ren–Li for three. A square with a single prime divisor has divisor sum less than twice the square by the geometric series formula. The all-positive-integer existence question remains unanswered by these results.",
+        "revision": "b3eaa210d83113d724eff68230a1622dee6ed520",
+        "sha256": "1495cf3ca5a145bdd13971c96e3619b959939e36774a3a56f2abd40d84ec20a2"
+      },
+      "state": "preparing",
+      "target_digest": "f9e2e50ed505aef7b3f71c4f90d6c47117c23c1db9a812416d7b6e9189dc1724"
+    }
+  }
 }
