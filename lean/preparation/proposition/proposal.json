@@ -1,0 +1,88 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Is there a positive integer $m$ such that $n=m^2$ is near-perfect with omitted divisor exactly $m$?",
+      "id": "positive-square-root",
+      "lean_fragment": "∃ m : ℕ, 0 < m ∧ q40NearPerfectOmitting (m ^ 2) m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A positive integer $n$ is near-perfect with omitted divisor $k$ if $k$ is a positive proper divisor of $n$ and the sum of all the positive proper divisors of $n$ except $k$ equals $n$.",
+      "id": "single-omitted-divisor",
+      "lean_fragment": "0 < n ∧ k ∈ n.properDivisors ∧ ∑ d ∈ n.properDivisors.erase k, d = n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, does there exist a positive integer $m$ satisfying $\\sigma(m^2)=2m^2+m$, where $\\sigma(n)=\\sum_{d\\mid n,\\ d>0}d$ is the sum of all positive divisors of $n$?",
+      "id": "divisor-sum-equation",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ m : ℕ, 0 < m ∧ q40NearPerfectOmitting (m ^ 2) m",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b3eaa210d83113d724eff68230a1622dee6ed520",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition asks for a positive root m. It removes exactly m from the proper divisors of m² and requires the remaining sum to be m². This is equivalent to the paper’s equation σ(m²) = 2m² + m.",
+      "credit": "Tim McCormack and Joshua Zelinsky posed this as Question 41 in arXiv:2312.11661v1 (2023) and Question 40 in v4 (2026). Paul Pollack and Vladimir Shevelev introduced near-perfect numbers in 2012.",
+      "motivation": "Question 40 asks whether a near-perfect square can have its square root as its sole omitted proper divisor. An example would also answer Question 42 because deleting the square root preserves closure under complementary divisors.",
+      "statement": "Is there a positive integer $m$ such that $n=m^2$ is near-perfect with omitted divisor exactly $m$? A positive integer $n$ is near-perfect with omitted divisor $k$ if $k$ is a positive proper divisor of $n$ and the sum of all the positive proper divisors of $n$ except $k$ equals $n$. Equivalently, does there exist a positive integer $m$ satisfying $\\sigma(m^2)=2m^2+m$, where $\\sigma(n)=\\sum_{d\\mid n,\\ d>0}d$ is the sum of all positive divisors of $n$?",
+      "title": "McCormack–Zelinsky Question 40 on Near-Perfect Squares with the Square Root Omitted"
+    },
+    "zh": {
+      "contribution": "Lean 命题量化正整数平方根 m，从 m² 的正真因子集合中删去恰好一个因子 m，并要求其余因子之和等于 m²。这等价于原文方程 σ(m²) = 2m² + m。",
+      "credit": "Tim McCormack 与 Joshua Zelinsky 于 2023 年在 arXiv:2312.11661v1 第 41 题提出此问，2026 年第 4 版改为第 40 题。近完全数由 Paul Pollack 与 Vladimir Shevelev 于 2012 年引入。",
+      "motivation": "第 40 题问近完全平方数能否恰好遗漏其平方根。若存在这样的平方数，删掉平方根仍保留互补因子的封闭性，因此也能肯定回答第 42 题。",
+      "statement": "是否存在正整数 $m$，使得 $n=m^2$ 是近完全数，且遗漏的因子恰好为 $m$？若 $k$ 是正整数 $n$ 的正真因子，并且 $n$ 的所有正真因子除去 $k$ 后的和等于 $n$，则称 $n$ 为遗漏因子 $k$ 的近完全数。等价地，是否存在正整数 $m$ 满足 $\\sigma(m^2)=2m^2+m$？其中 $\\sigma(n)=\\sum_{d\\mid n,\\ d>0}d$ 表示 $n$ 的所有正因子之和。",
+      "title": "McCormack–Zelinsky 第 40 题：遗漏平方根的近完全平方数"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-082445-55FD-McCormackZelinskyQuestion40NearPerfectSquareRoot",
+  "review_scope": {
+    "boundary_cases": "m = 1 fails both formulations. Each m > 1 is a proper divisor of its square.",
+    "correspondence": {
+      "conclusion": "The sum of all proper divisors of m² after erasing m is m², equivalently σ(m²) = 2m² + m.",
+      "correspondence": "Nat.properDivisors, explicit membership, Finset.erase and Finset.sum express the exact divisor set and single omission. The checked Lean equivalence connects this directly to σ.",
+      "definitions": "Section 1 specifies positive divisors and σ. Section 4 defines near perfection through deletion of one proper divisor.",
+      "hypotheses": "m is a positive integer. The erased root m must belong to the positive proper divisors of m².",
+      "reviewer": "site-review-WLvywJCS_TdHas-YHoHzmgwhDMZzDtvjpGpYm9QZ45A",
+      "scope": "The proposition covers all positive m in Q40. Q39 asks about extreme strong pseudoperfection, Q41 about infinitely many strongly pseudoperfect squares, and Q42 about the intersection of near perfection and strong pseudoperfection.",
+      "source_statement": "McCormack and Zelinsky, arXiv:2312.11661v4, §4, p. 18, Question 40 and the preceding near-perfect definition. https://arxiv.org/html/2312.11661v4#Thmtheorem40"
+    },
+    "dependencies": "The frozen target and the sigma equivalence compiled under Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+    "domains": "Positive natural roots, their positive squares and their finite sets of positive proper divisors.",
+    "nonvacuity": "The positivity and proper-divisor conditions hold for each m > 1. The condition on the divisor sum is the substantive question.",
+    "preparer": "site-publication-b3eaa210d83113d724eff68230a1622dee6ed520",
+    "reviewer": "site-review-WLvywJCS_TdHas-YHoHzmgwhDMZzDtvjpGpYm9QZ45A",
+    "source_sha256": "1495cf3ca5a145bdd13971c96e3619b959939e36774a3a56f2abd40d84ec20a2",
+    "target_digest": "f9e2e50ed505aef7b3f71c4f90d6c47117c23c1db9a812416d7b6e9189dc1724"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Tim McCormack",
+      "Joshua Zelinsky"
+    ],
+    "locator": "arXiv:2312.11661v4, §1 (positive divisors and σ), §4, p. 18, Question 40 and the near-perfect definition. Same question in v1, Question 41.",
+    "path": "README.md",
+    "prior_credit": "Pollack and Shevelev (2012), Proposition 4, constructed near-perfect numbers 2^(p−1)(2^p−1)^2 with omitted divisor 2^p−1 for Mersenne primes 2^p−1. The omitted divisor differs from the square root. Tang, Ma and Feng (2016), Theorem 1.1, classified odd near-perfect numbers with exactly four distinct prime factors. Their unique number 173369889 has σ(n)−2n=2751903 and sqrt(n)=13167. Because σ(m²) is odd for a positive square, a solution must have odd m. The classification excludes solutions with exactly four distinct prime factors; their introduction cites Ren–Chen for two distinct primes and Tang–Ren–Li for three. A square with a single prime divisor has divisor sum less than twice the square by the geometric series formula. The all-positive-integer existence question remains unanswered by these results.",
+    "revision": "b3eaa210d83113d724eff68230a1622dee6ed520",
+    "sha256": "1495cf3ca5a145bdd13971c96e3619b959939e36774a3a56f2abd40d84ec20a2"
+  },
+  "source_digest": "1495cf3ca5a145bdd13971c96e3619b959939e36774a3a56f2abd40d84ec20a2",
+  "sources": {
+    "README.md": {
+      "sha256": "1495cf3ca5a145bdd13971c96e3619b959939e36774a3a56f2abd40d84ec20a2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- All positive proper divisors except the specified proper divisor sum to the integer. -/\ndef q40NearPerfectOmitting (n k : ℕ) : Prop :=\n  0 < n ∧ k ∈ n.properDivisors ∧ ∑ d ∈ n.properDivisors.erase k, d = n\n\n/-- McCormack and Zelinsky, arXiv:2312.11661v4, Question 40. -/\ndef wishpool_target_prop : Prop :=\n  ∃ m : ℕ, 0 < m ∧ q40NearPerfectOmitting (m ^ 2) m\n",
+    "state": "preparing",
+    "target_digest": "f9e2e50ed505aef7b3f71c4f90d6c47117c23c1db9a812416d7b6e9189dc1724"
+  },
+  "target_id": "proposition"
+}

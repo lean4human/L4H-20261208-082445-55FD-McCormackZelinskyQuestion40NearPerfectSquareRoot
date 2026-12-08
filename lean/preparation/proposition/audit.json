@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero is outside the domain. At m = 1, the square has no positive proper divisor and the equation reads 1 = 3.",
+      "clause": "positive-square-root",
+      "conclusion": "The same m both produces the square and specifies the single omitted divisor.",
+      "definitions": "The first argument of q40NearPerfectOmitting is the square m². The second is its positive square root m.",
+      "dependencies": "Natural exponentiation and Mathlib Nat.properDivisors.",
+      "hypotheses": "Positivity of m implies positivity of m². No upper bound, parity constraint or additional condition is imposed on the quantifier.",
+      "nonvacuity": "For each m > 1, m is a positive proper divisor of m², so the divisor eligibility condition holds on the entire remaining domain.",
+      "quantifiers": "There is one existential quantifier over all positive natural numbers m.",
+      "scope_and_credit": "Tim McCormack and Joshua Zelinsky, arXiv:2312.11661v4, §4, p. 18, Question 40. The same question appears as Question 41 in v1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 1 the proper-divisor set is empty. A k outside the divisor set fails membership even when erasure would leave the set unchanged.",
+      "clause": "single-omitted-divisor",
+      "conclusion": "The remaining proper divisors sum exactly to n.",
+      "definitions": "Nat.properDivisors enumerates the positive proper divisors once. Finset.erase removes k from that set.",
+      "dependencies": "Mathlib Nat.properDivisors, Finset.erase and Finset.sum.",
+      "hypotheses": "n is positive and k belongs to n.properDivisors. Membership guarantees the erasure removes exactly one divisor.",
+      "nonvacuity": "The paper’s example n = 12 and k = 4 leaves 1, 2, 3 and 6, whose sum is 12.",
+      "quantifiers": "The predicate is defined for n and the specified k and is instantiated at n = m² and k = m.",
+      "scope_and_credit": "The near-perfect definition is stated immediately before Question 40 and originates in Paul Pollack and Vladimir Shevelev’s 2012 paper, §1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both sides fail at m = 1, which is handled explicitly by the compiled pointwise equivalence.",
+      "clause": "divisor-sum-equation",
+      "conclusion": "Equating the erased sum with m² gives exactly σ(m²) = 2m² + m, and the same identities recover the erased sum from the equation.",
+      "definitions": "The paper’s σ sums the positive divisors, including the square itself. Mathlib uses ArithmeticFunction.sigma at exponent one.",
+      "dependencies": "Independently compiled q40_omission_iff_sigma and q40_target_iff_sigma against the frozen Target.lean, using Mathlib’s divisor-sum and erase lemmas.",
+      "hypotheses": "For m > 1 the root is a proper divisor, so the sum of the erased proper divisors plus m plus m² gives σ(m²).",
+      "nonvacuity": "The identity applies to the actual divisor set for every positive square. Existence of a square satisfying the equation is the open question.",
+      "quantifiers": "The equivalence holds for each positive m, and thus for existence in the same domain.",
+      "scope_and_credit": "Question 40 explicitly gives this equation. Pollack and Shevelev’s Proposition 4 and Tang, Ma and Feng’s Theorem 1.1 give related results with a redundant divisor different from the square root.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b232e152194fa14edcedfb8847ea9c5b0e072d33f66224ce69656cae80f91d01",
+  "repository": "lean4human/L4H-20261208-082445-55FD-McCormackZelinskyQuestion40NearPerfectSquareRoot",
+  "reviewer_operation": "site-review-WLvywJCS_TdHas-YHoHzmgwhDMZzDtvjpGpYm9QZ45A",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I verified the question and divisor convention in the fixed v4 paper and checked the identical equation and question in v1. The frozen manuscript, its portal preparation copy, the published English and Chinese statements, and the exact formal Target.lean agree on the positive root, the square, the single omitted proper divisor, and the equality. The frozen target and equivalence compiled in the pinned Lean environment. The references correctly credit Pollack and Shevelev for the near-perfect family and Tang, Ma and Feng for the four-prime classification. Those results and the adjacent strongly pseudoperfect questions leave the Q40 existence proposition unsettled in the checked evidence.",
+  "source_digest": "1495cf3ca5a145bdd13971c96e3619b959939e36774a3a56f2abd40d84ec20a2",
+  "target_id": "proposition"
+}
